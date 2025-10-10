@@ -1,24 +1,57 @@
-# README
+# Weather Forecast App
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+A simple Rails app that shows weather forecasts for any US address using the National Weather Service API.
 
-Things you may want to cover:
+## What it does
 
-* Ruby version
+Enter an address (or just a city/zip code) and get:
+- Current temperature
+- Today's high and low
+- 7-day extended forecast
+- Cached results (30 minutes) for faster repeat lookups
 
-* System dependencies
+## Setup
 
-* Configuration
+```bash
+# Install dependencies
+bundle install
 
-* Database creation
+# Setup database
+bin/rails db:setup
 
-* Database initialization
+# Run the app
+bin/dev
+```
 
-* How to run the test suite
+Visit http://localhost:3000
 
-* Services (job queues, cache servers, search engines, etc.)
+## Running tests
 
-* Deployment instructions
+```bash
+bin/rails test
+```
 
-* ...
+## How it works
+
+The app uses three main services:
+
+1. **AddressGeocoder** - Converts addresses to lat/lng coordinates (uses OpenStreetMap)
+2. **WeatherApiClient** - Fetches forecast data from the National Weather Service
+3. **ForecastRetrievalService** - Orchestrates everything and handles caching
+
+Forecasts are cached by zip code (not full address) since NWS returns identical forecasts for all addresses in the same zip.
+
+## Tech stack
+
+- Rails 8
+- PostgreSQL
+- Solid Cache (database-backed caching)
+- Tailwind CSS
+- No API keys required (all free APIs)
+
+## Try these searches
+
+- Turlock, CA
+- 95382
+- San Francisco, California
+- New York City
