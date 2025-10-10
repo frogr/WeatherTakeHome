@@ -1,57 +1,33 @@
 # Weather Forecast App
 
-A simple Rails app that shows weather forecasts for any US address using the National Weather Service API.
+Simple Rails app that pulls weather forecasts from the National Weather Service. Type in any US address and get current conditions plus a 7-day forecast.
 
-## What it does
-
-Enter an address (or just a city/zip code) and get:
-- Current temperature
-- Today's high and low
-- 7-day extended forecast
-- Cached results (30 minutes) for faster repeat lookups
-
-## Setup
+## Quick Start
 
 ```bash
-# Install dependencies
 bundle install
-
-# Setup database
 bin/rails db:setup
-
-# Run the app
 bin/dev
 ```
 
-Visit http://localhost:3000
+Then open http://localhost:3000
 
-## Running tests
-
-```bash
-bin/rails test
-```
+Run tests with `bin/rails test`
 
 ## How it works
 
-The app uses three main services:
+Pretty straightforward - geocode the address, hit the NWS API, cache the results. Three services handle the work:
 
-1. **AddressGeocoder** - Converts addresses to lat/lng coordinates (uses OpenStreetMap)
-2. **WeatherApiClient** - Fetches forecast data from the National Weather Service
-3. **ForecastRetrievalService** - Orchestrates everything and handles caching
+- `AddressGeocoder` - OpenStreetMap Nominatim for free geocoding
+- `WeatherApiClient` - Talks to NWS (requires a two-step API flow)
+- `ForecastRetrievalService` - Ties it together, handles caching
 
-Forecasts are cached by zip code (not full address) since NWS returns identical forecasts for all addresses in the same zip.
+**Why cache by zip code instead of full address?** NWS returns the same forecast for everything in a zip code, so caching by zip maximizes hits without losing accuracy. Cache lives for 30 minutes.
 
-## Tech stack
+## Stack
 
-- Rails 8
-- PostgreSQL
-- Solid Cache (database-backed caching)
-- Tailwind CSS
-- No API keys required (all free APIs)
+Rails 8, PostgreSQL, Solid Cache, Tailwind. No API keys needed - both geocoding and weather APIs are free.
 
-## Try these searches
+## Try it
 
-- Turlock, CA
-- 95382
-- San Francisco, California
-- New York City
+Search for "Turlock, CA" or "95382" or "New York City"

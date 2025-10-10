@@ -4,7 +4,6 @@
 # to the service layer and handles errors.
 class ForecastsController < ApplicationController
   def index
-    # Initial page load - show search form
   end
 
   def show
